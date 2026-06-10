@@ -1,0 +1,9 @@
+{
+  "name": "database-api",
+  "version": "1.0.0",
+  "description": "Generated Node.js client for the Database API Postman collection",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

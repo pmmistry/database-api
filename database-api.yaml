@@ -1,0 +1,161 @@
+openapi: 3.0.3
+info:
+  title: Database API
+  description: A simple API for managing data records in a database
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+    description: Production server
+
+paths:
+  /data:
+    post:
+      summary: Add data
+      description: Create a new data record in the database
+      operationId: addData
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataInput'
+      responses:
+        '201':
+          description: Record created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataRecord'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /data/{id}:
+    get:
+      summary: Get data
+      description: Retrieve a data record by its ID
+      operationId: getData
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Unique identifier of the record
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Record retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataRecord'
+        '404':
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      summary: Update data
+      description: Update an existing data record by its ID
+      operationId: updateData
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Unique identifier of the record
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataInput'
+      responses:
+        '200':
+          description: Record updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataRecord'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    DataInput:
+      type: object
+      required:
+        - name
+        - value
+      properties:
+        name:
+          type: string
+          description: Name of the record
+          example: "user_profile"
+        value:
+          type: string
+          description: Value of the record
+          example: "sample data"
+        metadata:
+          type: object
+          description: Optional metadata
+          additionalProperties: true
+
+    DataRecord:
+      type: object
+      required:
+        - id
+        - name
+        - value
+        - createdAt
+      properties:
+        id:
+          type: string
+          description: Unique identifier
+          example: "rec_123abc"
+        name:
+          type: string
+          example: "user_profile"
+        value:
+          type: string
+          example: "sample data"
+        metadata:
+          type: object
+          additionalProperties: true
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-06-10T10:00:00Z"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2026-06-10T10:00:00Z"
+
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          example: "NOT_FOUND"
+        message:
+          type: string
+          example: "The requested record could not be found"
